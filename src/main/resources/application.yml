@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: production-orders-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/production_orders}
+    username: ${DB_USERNAME:production}
+    password: ${DB_PASSWORD:production}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+server:
+  port: ${PORT:8080}
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-development-secret-change-me-at-least-32-chars}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
